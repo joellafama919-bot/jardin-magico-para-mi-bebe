@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cada visitante anónimo solo puede leer y editar sus propios deseos.
+    match /participants/{userId}/wishes/{wishId} {
+      allow read, create, update: if request.auth != null
+        && request.auth.uid == userId
+        && wishId.matches('^(1[0-2]|[1-9])$')
+        && request.resource.data.number == int(wishId)
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 400;
+      allow delete: if false;
+    }
+
+    // Un panel administrativo solo podrá leer todos los deseos si un administrador
+    // autenticado tiene el custom claim { admin: true } asignado de forma segura.
+    match /{path=**}/wishes/{wishId} {
+      allow read: if request.auth != null && request.auth.token.admin == true;
+    }
+  }
+}

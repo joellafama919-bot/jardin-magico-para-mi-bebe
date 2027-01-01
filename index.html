@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d32">
+  <title>Un jardín de deseos para Lizyn 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="garden">
+    <div class="moon-glow"></div>
+    <div class="fireflies" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="butterfly butterfly-one" aria-hidden="true">🦋</div>
+    <div class="butterfly butterfly-two" aria-hidden="true">🦋</div>
+    <div class="top-copy">
+      <p class="eyebrow">UN PEQUEÑO UNIVERSO PARA TI</p>
+      <h1>Mi jardín de <em>deseos</em></h1>
+      <p class="intro">Doce uvas, doce deseos y todo mi cariño para ti, Lizyn.</p>
+    </div>
+
+    <section class="scene" aria-label="Jardín mágico con una muñeca y una canasta de uvas">
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+      <div class="flower flower-a">✿</div><div class="flower flower-b">✿</div>
+      <div class="flower flower-c">✿</div><div class="flower flower-d">✿</div>
+      <div class="grass grass-a"></div><div class="grass grass-b"></div>
+
+      <div class="girl" id="girl" role="button" tabindex="0" aria-label="Toca a Lizyn para leer un mensaje">
+        <div class="hair hair-back"></div>
+        <div class="head">
+          <div class="hair hair-top"></div>
+          <div class="bangs"></div>
+          <div class="face">
+            <span class="eye eye-left"></span><span class="eye eye-right"></span>
+            <span class="cheek cheek-left"></span><span class="cheek cheek-right"></span>
+            <span class="smile"></span>
+          </div>
+        </div>
+        <div class="neck"></div>
+        <div class="dress"><span>♡</span></div>
+        <div class="arm arm-left"></div><div class="arm arm-right"></div>
+      </div>
+
+      <div class="basket-area">
+        <div class="basket-handle"></div>
+        <div class="grape-basket">
+          <div class="grape-grid" id="grape-grid" aria-label="Doce uvas, una por cada deseo"></div>
+        </div>
+        <div class="basket-rim"></div>
+        <p class="basket-caption">Tus 12 deseos</p>
+      </div>
+    </section>
+
+    <section class="wish-panel">
+      <div class="panel-heading">
+        <span class="tiny-star">✧</span>
+        <h2>Un deseo a la vez</h2>
+        <span class="tiny-star">✧</span>
+      </div>
+      <p class="panel-copy">Toca una uva, pide tu deseo y guárdalo en nuestro pequeño jardín.</p>
+      <div class="progress-track"><div id="progress-bar"></div></div>
+      <p class="progress-label" id="progress-label">0 de 12 deseos guardados</p>
+      <button class="soft-button" id="list-button" type="button">Ver mis deseos</button>
+    </section>
+
+    <footer>Hecho con amor, para alguien que ilumina mi mundo. <span>♡</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="wish-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+      <button class="close-button" data-close="wish-modal" aria-label="Cerrar">×</button>
+      <p class="modal-kicker">UN DESEO PARA EL CORAZÓN</p>
+      <h2 id="wish-title">¿Qué deseas, Lizyn?</h2>
+      <p id="wish-number" class="wish-number"></p>
+      <textarea id="wish-input" maxlength="400" placeholder="Escribe aquí tu deseo..."></textarea>
+      <button id="save-wish" class="primary-button" type="button">Guardar mi deseo ✨</button>
+      <p id="modal-status" class="status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="list-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="list-title">
+      <button class="close-button" data-close="list-modal" aria-label="Cerrar">×</button>
+      <p class="modal-kicker">PEQUEÑOS TESOROS</p>
+      <h2 id="list-title">Nuestros deseos</h2>
+      <ol id="wish-list" class="wish-list"></ol>
+      <button class="primary-button" data-close="list-modal" type="button">Volver al jardín</button>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="message-modal" hidden>
+    <section class="modal message-modal" role="dialog" aria-modal="true" aria-labelledby="message-title">
+      <button class="close-button" data-close="message-modal" aria-label="Cerrar">×</button>
+      <p class="modal-kicker">UN MENSAJITO PARA TI</p>
+      <h2 id="message-title">Lizyn, mi niña bonita</h2>
+      <p>Que nunca te falten motivos para sonreír, sueños por cumplir y amor que te abrace incluso en los días difíciles.</p>
+      <p class="signature">Con todo mi cariño ♡</p>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
